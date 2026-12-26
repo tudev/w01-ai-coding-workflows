@@ -49,3 +49,9 @@ def dedupe_tasks(tasks: list[dict]) -> list[dict]:
 # Implement the feature you specified in `specs/feature_spec.md` and tested
 # in `tests/test_custom.py`. Keep functions pure and easy to read.
 # ============================================================================
+
+
+def filter_by_course(tasks: list[dict], course_code: str) -> list[dict]:
+    """Return a new list of tasks matching `course_code` (case-insensitive, stripped)."""
+    target = course_code.strip().upper()
+    return [task for task in tasks if task.get("course", "").strip().upper() == target]

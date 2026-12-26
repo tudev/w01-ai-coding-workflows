@@ -13,11 +13,11 @@ Pick **ONE** feature idea below (or invent your own), then fill in the **5-line 
 <!-- 👋 STUDENT EDIT ZONE — Part 2: Fill In Your 5-Line Micro-Spec          -->
 <!-- ====================================================================== -->
 
-- **Feature Name:** `TODO`
-- **Goal:** `TODO (1 sentence describing what this feature does)`
-- **Inputs:** `TODO (parameter names and Python types)`
-- **Output:** `TODO (return type and behavior)`
-- **Edge Case:** `TODO (e.g., empty list [], case-insensitive match, do NOT mutate input)`
+- **Feature Name:** `filter_by_course`
+- **Goal:** Return tasks belonging to a specific Temple course code.
+- **Inputs:** `tasks: list[dict]`, `course_code: str`
+- **Output:** New `list[dict]` matching `course_code` (case-insensitive, whitespace stripped).
+- **Edge Case:** Return `[]` if no match or empty list; do NOT mutate the input list.
 
 <!-- ====================================================================== -->
 <!-- END STUDENT EDIT ZONE                                                  -->
