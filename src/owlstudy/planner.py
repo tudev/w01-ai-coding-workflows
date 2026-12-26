@@ -22,23 +22,26 @@ def days_until_due(task: dict, today: date) -> int:
 
 def sort_tasks(tasks: list[dict]) -> list[dict]:
     """Return a NEW list sorted by priority (1 first), breaking ties by earliest due_date."""
-    # BUG 1: Mutates the caller's list in place and ignores due_date tie-breaking.
-    tasks.sort(key=lambda task: task["priority"])
-    return tasks
+    return sorted(tasks, key=lambda task: (task["priority"], task["due_date"]))
 
 
 def is_overdue(task: dict, today: date) -> bool:
     """Return True only if the task is unfinished and its due_date is strictly before today."""
     if task.get("done", False):
         return False
-    # BUG 2: Tasks due today are NOT overdue yet!
-    return task["due_date"] <= today
+    return task["due_date"] < today
 
 
 def dedupe_tasks(tasks: list[dict]) -> list[dict]:
     """Remove duplicate tasks matching (course, title) case-insensitively, keeping first seen."""
-    # BUG 3: Python dicts are unhashable — calling set(tasks) crashes with TypeError.
-    return list(set(tasks))
+    seen: set[tuple[str, str]] = set()
+    unique: list[dict] = []
+    for task in tasks:
+        key = (task["course"].strip().upper(), task["title"].strip().lower())
+        if key not in seen:
+            seen.add(key)
+            unique.append(task)
+    return unique
 
 
 # ============================================================================

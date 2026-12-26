@@ -12,16 +12,21 @@
 <!-- ====================================================================== -->
 
 ## Stack & Commands
-- (TODO: add language & verification command)
+- Python 3.12 standard library only. Do NOT add third-party packages.
+- Verification command: `pytest`
 
 ## Architecture
-- (TODO: point the AI to `src/owlstudy/planner.py` and `src/owlstudy/cli.py`)
+- Core logic lives in `src/owlstudy/planner.py`.
+- Terminal output lives in `src/owlstudy/cli.py`.
 
 ## Hard Guardrails
-- (TODO: add your guardrails here)
+- NEVER modify `tests/test_planner.py` to make tests pass.
+- Keep functions pure: do not mutate caller lists/dicts in place.
+- Keep edits small, readable, and scoped strictly to the task.
 
 ## Definition of Done
-- (TODO: define what must pass before the AI claims it is finished)
+- Run `pytest` and confirm all tests pass (0 failures).
+- Summarize every changed line in plain English.
 
 <!-- ====================================================================== -->
 <!-- END STUDENT EDIT ZONE                                                  -->
