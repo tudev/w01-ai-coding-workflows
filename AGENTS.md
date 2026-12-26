@@ -26,6 +26,7 @@
 
 ## Definition of Done
 - Run `pytest` and confirm all tests pass (0 failures).
+- Run `ruff check .` and confirm 0 lint errors.
 - Summarize every changed line in plain English.
 
 <!-- ====================================================================== -->
