@@ -1,4 +1,4 @@
-# TUDev W01 — AI Coding Workflows Done Right
+# TUDev W01 — Steering AI Coding Agents
 
 > **Spring 2027 Series:** Building with AI Agents & Assistants  
 > **Workshop Goal:** Leave able to steer an AI coding agent using repo rules (`AGENTS.md`), a short feature specification, and automated `pytest` verification to ship clean Python code.

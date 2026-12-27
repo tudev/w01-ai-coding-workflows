@@ -1,5 +1,5 @@
 {
-  "name": "TUDev W01 — AI Coding Workflows (Python)",
+  "name": "TUDev W01 — Steering AI Coding Agents (Python)",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bullseye",
   "postCreateCommand": "pip install --upgrade pip && pip install -e '.[dev]' uv",
   "customizations": {
