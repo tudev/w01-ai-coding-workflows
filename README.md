@@ -1,7 +1,7 @@
 # TUDev W01 — AI Coding Workflows Done Right
 
-> **Spring 2027 Series:** Building with AI Agents & Assistants   
-> **Workshop Goal:** You will leave able to steer an AI coding agent using repo rules (`AGENTS.md`), a short feature specification, and an automated `pytest` verification which ensure you ship clean Python code.
+> **Spring 2027 Series:** Building with AI Agents & Assistants  
+> **Workshop Goal:** Leave able to steer an AI coding agent using repo rules (`AGENTS.md`), a short feature specification, and automated `pytest` verification to ship clean Python code.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tudev/w01-ai-coding-workflows)
 
@@ -18,10 +18,10 @@
 
 ## Part 1 — Go from 3 Failing Tests to All Green
 
-> *"If you finish part 1 you will leave with the most important concepts of this workshop"*
+> *"If you finish Part 1, you will leave with the most important concepts of this workshop."*
 
 ### 1. See the Starting Bugs
-Open the Codespaces terminal (** **View → Terminal**) and run:
+Open the Codespaces terminal (**View → Terminal**) and run:
 
 ```bash
 pytest
@@ -67,21 +67,21 @@ python -m owlstudy.cli demo
 ```
 
 ### ✅ Checkpoint 1
-When finished you should see:  **`5 passed`** and the complete formatted Temple study schedule in your terminal,
+When finished, you should see **`5 passed`** and the complete formatted Temple study schedule in your terminal.
 
 ---
 
-## Part 2 — Apply These Concepts: 
+## Part 2 — Apply These Concepts
 
-Now build a brand-new feature  of **your choosing**. Clearly defining what the end looks like before 
+Build a brand-new feature of **your choosing**, clearly defining what "done" looks like before prompting AI.
 
-1. **Write a 5-line micro-spec:** Open `specs/feature_spec.md`, one of the following options:
- **Option A** (Course Filter)
- **Option B** (Urgent Flag)
- **Option C** (Study Hours)
+1. **Write a 5-line micro-spec:** Open `specs/feature_spec.md` and pick one option:
+   - **Option A** (Course Filter)
+   - **Option B** (Urgent Flag)
+   - **Option C** (Study Hours)
 2. **Write 2 tests FIRST (Red):** Open `tests/test_custom.py`.
-   **-** Add 1 expected-path test + 1 edge-case test, and run `pytest`. 
-      "Confirm your 2 new tests **FAIL** before prompting AI!
+   - Add 1 expected-path test + 1 edge-case test, then run `pytest`.
+   - Confirm your 2 new tests **FAIL** before prompting AI!
 3. **Steer AI with context:**
    > *"Implement `@specs/feature_spec.md` inside the `STUDENT EDIT ZONE` of `src/owlstudy/planner.py`, following `@AGENTS.md`, until all tests in `pytest` pass."*
 4. **Verify & inspect:**
@@ -115,8 +115,8 @@ All **7 tests GREEN** (`5 core + 2 custom`) and you can explain every line in `g
 
 | Gotcha | Instant Fix |
 | :--- | :--- |
-| **Codespaces takes > 60s to boot** | Wait for the terminal prompt. If stuck > 90s, refresh the browser tab once, or run locally 
-| **Copilot Chat asks to sign in or stalls** | Click **Sign in with GitHub** in the left sidebar (Copilot Free is included with GitHub). 
+| **Codespaces takes > 60s to boot** | Wait for the terminal prompt. If stuck > 90s, refresh the browser tab once, or run locally. |
+| **Copilot Chat asks to sign in or stalls** | Click **Sign in with GitHub** in the left sidebar (Copilot Free is included with GitHub). |
 | **`pytest: command not found`** | Run `python -m pytest` or `uv run pytest`. |
 | **AI edited `tests/test_planner.py`!** | Run `git checkout -- tests/test_planner.py` to restore the original tests, confirm the guardrail is in `AGENTS.md`, and re-prompt. |
 | **AI rewrote the whole file or broke everything** | Reset cleanly with `git checkout -- src/owlstudy/planner.py` and ask AI to fix one failing test at a time. |

@@ -3,7 +3,7 @@
 # ============================================================================
 # 👋 STUDENT EDIT ZONE — Part 2: Add Your 2 Custom Acceptance Tests Below!
 #
-# Tip: Write 1 happy-path test + 1 edge-case test BEFORE asking AI to edit
+# Tip: Write 1 expected-path test + 1 edge-case test BEFORE asking AI to edit
 # `src/owlstudy/planner.py`, then run `pytest` to confirm both new tests FAIL.
 #
 # Example (Option A — Course Filter):
