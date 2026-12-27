@@ -1,11 +1,10 @@
 # TUDev W01 — AI Coding Workflows Done Right
 
-> **Spring 2027 Series:** Building with AI Agents & Assistants (Workshop 1 of 6)  
-> **One Concrete Outcome:** Leave able to steer an AI coding assistant using repo rules (`AGENTS.md`), a short feature spec, and automated `pytest` verification to ship clean Python code you actually understand.
+> **Spring 2027 Series:** Building with AI Agents & Assistants   
+> **Workshop Goal:** You will leave able to steer an AI coding agent using repo rules (`AGENTS.md`), a short feature specification, and an automated `pytest` verification which ensure you ship clean Python code.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tudev/w01-ai-coding-workflows)
 
-**Zero Local Install • Zero Credit Card • Zero API Keys Required**
 
 ---
 
@@ -15,16 +14,14 @@
 2. In **your new repository**, click the green **`<> Code`** button → **`Codespaces`** tab → **`Create codespace on main`**.
 3. Wait ~30–45 seconds for VS Code Web and the Python 3.12 environment to finish loading.
 
-*(Just testing quickly without making a copy? Click the **Open in GitHub Codespaces** badge above!)*
-
 ---
 
-## Part 1 — The Core Win (≤ 20 min): Go from 3 Failing Tests to All Green
+## Part 1 — Go from 3 Failing Tests to All Green
 
-> *"If you finish Part 1, you've already done the most important thing tonight."*
+> *"If you finish part 1 you will leave with the most important concepts of this workshop"*
 
 ### 1. See the Starting Bugs
-Open the Codespaces terminal (**`Ctrl + \``** or **View → Terminal**) and run:
+Open the Codespaces terminal (** **View → Terminal**) and run:
 
 ```bash
 pytest
@@ -36,7 +33,7 @@ You should see **`3 failed, 2 passed`**:
 - `test_dedupe_tasks` — crashes with `TypeError: unhashable type: 'dict'`
 
 ### 2. Add Your Repo Rules (`AGENTS.md`)
-Open **`AGENTS.md`**, find the **`STUDENT EDIT ZONE`**, and replace the placeholders with crisp, concrete rules:
+Open **`AGENTS.md`**, find the **`STUDENT EDIT ZONE`**, and replace the placeholders with these concrete rules:
 
 ```markdown
 ## Stack & Commands
@@ -58,7 +55,7 @@ Open **`AGENTS.md`**, find the **`STUDENT EDIT ZONE`**, and replace the placehol
 ```
 
 ### 3. Fix with AI + Verify
-Open **GitHub Copilot Chat** in the left sidebar (or paste `AGENTS.md` + `planner.py` + `pytest` output into free Gemini/ChatGPT) and send:
+Open **GitHub Copilot Chat** in the left sidebar and send:
 
 > *"Follow `@AGENTS.md` strictly. Run `pytest` (or inspect `tests/test_planner.py`), identify the 3 bugs in `src/owlstudy/planner.py`, and fix ONLY `planner.py` without changing any existing tests. After editing, run `pytest` and explain each fix in one sentence."*
 
@@ -70,16 +67,21 @@ python -m owlstudy.cli demo
 ```
 
 ### ✅ Checkpoint 1
-Once you see **`5 passed`** and the formatted Temple study schedule in your terminal, **turn and show your neighbor!**
+When finished you should see:  **`5 passed`** and the complete formatted Temple study schedule in your terminal,
 
 ---
 
-## Part 2 — Make It Yours (25 min): Spec → Red → Green → Diff
+## Part 2 — Apply These Concepts: 
 
-Now build a brand-new feature **you** choose — defining "done" *before* the AI writes a single line of code.
+Now build a brand-new feature  of **your choosing**. Clearly defining what the end looks like before 
 
-1. **Write a 5-line micro-spec:** Open `specs/feature_spec.md`, pick **Option A** (Course Filter), **Option B** (Urgent Flag), or **Option C** (Study Hours) — or invent your own — and fill in the `STUDENT EDIT ZONE`.
-2. **Write 2 tests FIRST (Red):** Open `tests/test_custom.py`, add 1 happy-path test + 1 edge-case test, and run `pytest`. Confirm your 2 new tests **FAIL** before prompting AI!
+1. **Write a 5-line micro-spec:** Open `specs/feature_spec.md`, one of the following options:
+ **Option A** (Course Filter)
+ **Option B** (Urgent Flag)
+ **Option C** (Study Hours)
+2. **Write 2 tests FIRST (Red):** Open `tests/test_custom.py`.
+   **-** Add 1 expected-path test + 1 edge-case test, and run `pytest`. 
+      "Confirm your 2 new tests **FAIL** before prompting AI!
 3. **Steer AI with context:**
    > *"Implement `@specs/feature_spec.md` inside the `STUDENT EDIT ZONE` of `src/owlstudy/planner.py`, following `@AGENTS.md`, until all tests in `pytest` pass."*
 4. **Verify & inspect:**
@@ -91,16 +93,7 @@ Now build a brand-new feature **you** choose — defining "done" *before* the AI
 ### ✅ Checkpoint 2
 All **7 tests GREEN** (`5 core + 2 custom`) and you can explain every line in `git diff`!
 
-### What Just Happened?
-```text
-Human Spec + Failing Test (Red)
-        │
-        ▼
-Repo Rules (AGENTS.md) ──► Scoped AI Draft ──► Auto Verify (pytest) ──► Human Diff Audit ──► Commit
-                                 ▲                      │
-                                 └─── if RED, feed ─────┘
-                                     exact error back
-```
+
 
 ---
 
@@ -122,16 +115,9 @@ Repo Rules (AGENTS.md) ──► Scoped AI Draft ──► Auto Verify (pytest) 
 
 | Gotcha | Instant Fix |
 | :--- | :--- |
-| **Codespaces takes > 60s to boot** | Wait for the terminal prompt. If stuck > 90s, refresh the browser tab once, or run locally (`python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"`). |
-| **Copilot Chat asks to sign in or stalls** | Click **Sign in with GitHub** in the left sidebar (Copilot Free is included with GitHub). Fallback: paste `AGENTS.md` + `planner.py` + `pytest` output into free Gemini or ChatGPT in another tab. |
+| **Codespaces takes > 60s to boot** | Wait for the terminal prompt. If stuck > 90s, refresh the browser tab once, or run locally 
+| **Copilot Chat asks to sign in or stalls** | Click **Sign in with GitHub** in the left sidebar (Copilot Free is included with GitHub). 
 | **`pytest: command not found`** | Run `python -m pytest` or `uv run pytest`. |
 | **AI edited `tests/test_planner.py`!** | Run `git checkout -- tests/test_planner.py` to restore the original tests, confirm the guardrail is in `AGENTS.md`, and re-prompt. |
 | **AI rewrote the whole file or broke everything** | Reset cleanly with `git checkout -- src/owlstudy/planner.py` and ask AI to fix one failing test at a time. |
 
----
-
-## Safety Checkpoint Branches (Presenter & Self-Study Reference)
-- `main` / `checkpoint-0-starter` — Clean starting state (`3 failed, 2 passed`)
-- `checkpoint-1-green` — Completed `AGENTS.md` + all 3 bugs fixed (`5 passed`)
-- `checkpoint-2-feature` — Example Part 2 micro-spec + 2 custom tests + `filter_by_course` (`7 passed`)
-- `checkpoint-3-extensions` — Added `ruff check .` gate + `prompts/diff-review.md` (`7 passed`, 0 lint issues)

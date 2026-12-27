@@ -1,6 +1,6 @@
 # AGENTS.md — owlstudy (TUDev Workshop 1)
 
-> This file gives AI coding assistants (GitHub Copilot, Antigravity, Cursor, Gemini CLI, Claude) clear project context, hard guardrails, and how to verify their work.
+> This file gives AI agents (GitHub Copilot, Gemini, Claude, etc) clear project context, hard guardrails, and how to verify their work.
 
 <!-- ====================================================================== -->
 <!-- 👋 STUDENT EDIT ZONE — Part 1: Add Your Project Rules Below!           -->
